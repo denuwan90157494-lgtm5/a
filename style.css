@@ -1,0 +1,324 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #f3dfff,
+        #ffe8f0
+    );
+
+    overflow-x: hidden;
+}
+
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 30px 22px;
+
+    background: rgba(255,255,255,0.9);
+
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(170,90,140,0.2);
+
+    position: relative;
+    z-index: 2;
+
+    animation: appear 1s ease;
+}
+
+
+/* Panda */
+
+.panda {
+    font-size: 100px;
+
+    animation: pandaMove 2s infinite ease-in-out;
+
+    margin-bottom: 10px;
+}
+
+
+h1 {
+    color: #d94d86;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+
+.subtitle {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+
+/* Buttons */
+
+button {
+    border: none;
+
+    padding: 14px 22px;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    margin: 6px;
+
+    font-family: inherit;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+.main-btn {
+    background: #ed75a6;
+    color: white;
+}
+
+
+/* Message */
+
+.message {
+    margin-top: 25px;
+    animation: appear 0.8s ease;
+}
+
+
+.letter {
+    background: #fff0f6;
+
+    padding: 23px 17px;
+
+    border-radius: 20px;
+
+    border: 1px solid #ffe0eb;
+}
+
+
+.letter h2 {
+    color: #d94d86;
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+
+.letter p {
+    color: #66515d;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin: 13px 0;
+}
+
+
+.small-text {
+    color: #b47c98 !important;
+    font-size: 12px !important;
+}
+
+
+.main-question {
+    color: #d94d86;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+
+    margin: 22px 0;
+}
+
+
+/* Answer buttons */
+
+.choices {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+
+.yes-btn {
+    background: #e96b9c;
+    color: white;
+}
+
+
+.maybe-btn {
+    background: #f0e5ed;
+    color: #9d6681;
+}
+
+
+.no-btn {
+    background: #f5f0f3;
+    color: #826d79;
+    font-size: 13px;
+}
+
+
+/* Response */
+
+#response {
+    color: #d94d86;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin-top: 20px;
+}
+
+
+/* Footer */
+
+footer {
+    color: #bd83a0;
+
+    font-size: 12px;
+
+    margin-top: 28px;
+}
+
+
+/* Hide */
+
+.hidden {
+    display: none;
+}
+
+
+/* Floating hearts */
+
+.background-hearts {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+.heart {
+    position: absolute;
+
+    bottom: -30px;
+
+    animation: floatUp 6s linear forwards;
+}
+
+
+/* Animations */
+
+@keyframes pandaMove {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+
+}
+
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes floatUp {
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* Mobile responsive */
+
+@media (max-width: 400px) {
+
+    .container {
+        padding: 24px 14px;
+    }
+
+    .panda {
+        font-size: 85px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .main-question {
+        font-size: 19px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+}
