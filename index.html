@@ -1,239 +1,117 @@
 
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Question ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <title>A Little Question 🐼❤️</title>
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ffe0ec, #fce4f5, #e8dcff);
-      overflow-x: hidden;
-      padding: 20px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 430px;
-      background: rgba(255,255,255,0.88);
-      border-radius: 25px;
-      padding: 30px 23px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(180, 100, 150, 0.18);
-      animation: appear 1s ease;
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panda {
-      font-size: 85px;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    h1 {
-      color: #d64d83;
-      margin: 12px 0 20px;
-      font-size: 27px;
-    }
-
-    .message {
-      color: #555;
-      font-size: 16px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .question {
-      color: #c43c75;
-      font-weight: bold;
-      font-size: 19px;
-      margin: 22px 0;
-      line-height: 1.6;
-    }
-
-    .note {
-      color: #888;
-      font-size: 13px;
-      margin: 15px 0 22px;
-      line-height: 1.6;
-    }
-
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 30px;
-      padding: 14px;
-      margin: 7px 0;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.25s;
-      font-weight: bold;
-    }
-
-    button:hover {
-      transform: scale(1.04);
-    }
-
-    .yes {
-      background: #ed6a9b;
-      color: white;
-    }
-
-    .think {
-      background: #ffe0ec;
-      color: #c43c75;
-    }
-
-    .no {
-      background: #eee8f5;
-      color: #665577;
-    }
-
-    #response {
-      display: none;
-      margin-top: 20px;
-      color: #c43c75;
-      font-size: 17px;
-      line-height: 1.7;
-      font-weight: bold;
-    }
-
-    .heart {
-      position: fixed;
-      bottom: -30px;
-      font-size: 20px;
-      animation: float 6s linear infinite;
-      opacity: 0.7;
-      pointer-events: none;
-    }
-
-    @keyframes float {
-      to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="container">
+    <div class="background-hearts" id="hearts"></div>
 
-    <div class="panda">🐼❤️</div>
+    <main class="container">
 
-    <h1>Hey You! 🙈</h1>
+        <!-- Panda -->
+        <div class="panda" id="panda">
+            🐼
+        </div>
 
-    <div class="message">
-      ඔයා මට කිව්වනේ ගොඩක් අය ඔයාගෙන්
-      මේ වගේ දේවල් අහලා තියෙනවා කියලා.
+        <h1>Heyyy! ❤️</h1>
 
-      ඉතින් මමත් මේක අහන එක ඔයාට
-      කරදරයක් වෙයිද දන්නෙ නෑ.
+        <p class="subtitle">
+            I have something to ask you...
+        </p>
 
-      ඒත් මට හිතුණා මගේ හිතේ තියෙන දේ
-      ඔයාට කියන්න ඕනේ කියලා. 🥺
-    </div>
+        <button id="openBtn" class="main-btn">
+            Mokakda? 👀
+        </button>
 
-    <div class="question">
-      ඇත්තටම මම ඔයාට කැමතියි. ❤️
-      <br><br>
-      ඔයා කැමතිද අපි දෙන්නා
-      එකිනෙකාව තව ටිකක් හොඳට
-      අඳුරගන්න try කරලා බලන්න?
-    </div>
 
-    <div class="note">
-      ඔයාගේ උත්තරේ මොකක් වුණත්
-      කිසිම ප්‍රශ්නයක් නෑ.
-      මම ඒක ගෞරවයෙන් පිළිගන්නවා. 😊
-    </div>
+        <!-- Main message -->
+        <section id="message" class="message hidden">
 
-    <button class="yes" onclick="answer('yes')">
-      ඔව්, කැමතියි ❤️
-    </button>
+            <div class="letter">
 
-    <button class="think" onclick="answer('think')">
-      පොඩ්ඩක් හිතලා කියන්නම් 🙈
-    </button>
+                <p class="small-text">
+                    A little question from Walas Pancha...
+                </p>
 
-    <button class="no" onclick="answer('no')">
-      මට එහෙම අදහසක් නෑ 😊
-    </button>
+                <h2>Actually... 🥺</h2>
 
-    <div id="response"></div>
+                <p>
+                    Oya mata kiwwane godak aya
+                    oyagen me wage dewal ahala thiyenawa kiyala.
+                </p>
 
-  </div>
+                <p>
+                    Ithin math mehema ahana eka
+                    oyata karadarayak weida danne na.
+                </p>
 
-  <script>
-    function answer(choice) {
-      const response = document.getElementById("response");
+                <p>
+                    Eth mata hithuna mage hithata
+                    danena de oyata kiyanna one kiyala.
+                </p>
 
-      response.style.display = "block";
+                <p>
+                    Honestly, mata oya gana
+                    podi kamaththak thiyenawa. ❤️
+                </p>
 
-      if (choice === "yes") {
-        response.innerHTML =
-          "Aww! 🥹❤️ ඒක අහන්න මට ගොඩක් සතුටුයි! අපි හෙමින් හෙමින් බලමු. 🐼";
-      }
+                <div class="main-question">
 
-      else if (choice === "think") {
-        response.innerHTML =
-          "අනිවාර්යයෙන්ම! 😊 හොඳට හිතලා ඔයාගේ වෙලාව අරගෙන කියන්න. ❤️";
-      }
+                    Oya kamathida api dennath
+                    ekinekawa thawath tikak
+                    hondin aduraganna try karala balanna? 🥺❤️
 
-      else {
-        response.innerHTML =
-          "ඒකට කමක් නෑ. අවංකව උත්තරේ දුන්නට ස්තුතියි. 😊❤️";
-      }
-    }
+                </div>
 
-    // Floating hearts
-    function createHeart() {
-      const heart = document.createElement("div");
+                <p class="small-text">
+                    No pressure at all...
+                    Just be honest. Your answer won't change
+                    the way I respect you. 🙈
+                </p>
 
-      heart.className = "heart";
-      heart.innerHTML = "❤️";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.animationDuration =
-        (4 + Math.random() * 4) + "s";
+            </div>
 
-      document.body.appendChild(heart);
 
-      setTimeout(() => {
-        heart.remove();
-      }, 8000);
-    }
+            <!-- Answer buttons -->
+            <div class="choices">
 
-    setInterval(createHeart, 700);
-  </script>
+                <button class="yes-btn" onclick="answer('yes')">
+                    Ow, kamathiy! ❤️
+                </button>
+
+                <button class="maybe-btn" onclick="answer('maybe')">
+                    Hithala kiyannam 🙈
+                </button>
+
+                <button class="no-btn" onclick="answer('no')">
+                    Mata ehema adahasak na 😊
+                </button>
+
+            </div>
+
+
+            <!-- Response -->
+            <div id="response"></div>
+
+        </section>
+
+
+        <footer>
+            Made with ❤️ by Walas Pancha 🐼
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>
